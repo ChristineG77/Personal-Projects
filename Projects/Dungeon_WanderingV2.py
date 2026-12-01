@@ -400,7 +400,7 @@ def bossBattle():
     enemy_maxhp = enemy_hp
     return enemy_name,enemy_atk,enemy_def,enemy_mp,enemy_maxhp,enemy_hp
 
-def fightBattle(max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,player_mp,enemy_name,enemy_hp,enemy_maxhp,enemy_atk,enemy_def,Player,potion_name1,potion_name2):
+def fightBattle(dec,max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,player_mp,enemy_name,enemy_hp,enemy_maxhp,enemy_atk,enemy_def,Player,potion_name1,potion_name2):
     Heal = 5
     healcost = 3
     Barrier = 3
@@ -413,7 +413,7 @@ def fightBattle(max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,player_mp
         print()
         action = input()
         enemy_hit = random.randint(0,10)
-        if action == "Attack" and enemy_hit >= (5):
+        if action == "Attack" and enemy_hit >= (0) and enemy_hit <= (5):
             print("-"*40)
             print("You and the",enemy_name,"attack each other!")
             player_hp = player_hp - enemy_atk
@@ -815,54 +815,58 @@ def fightBattle(max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,player_mp
                 print("You don't have any potions to use. Please pick something else.")
                 print("-"*40)
 
-    if enemy_hp == 0 or enemy_hp < 0:
-        print("You have defeated the",enemy_name,"! Continue onward through the next hallway!")
-        #Player = False
-        return player_mp,player_hp,Player
-    #make another method to call when you die
-    else:
-        print("You have perished!")
-        print()
-        print("Would you like to try this adventure from the beginning? (Yes/No): ")
-        Player_choice = input()
-        if Player_choice == "Yes" or Player_choice == "yes":
-            Player = True
-            return player_hp,player_mp,Player == True
-        else:
-            Player = False
-            return player_hp,player_mp,Player==False
-
     if enemy_name == Enemy[4]:
         if enemy_hp == 0 or enemy_hp < 0:
             print("*"*30)
             print("You have defeated the",enemy_name,"! As it's body melts away\nYou find a treasure chest and exit the dungeon with your spoils!")
             print("*"*30)
             #Player = False
-            return player_mp,player_hp
+            return player_mp,player_hp,Player,dec
         #make another method to call when you die
         else:
-            youDead(player_hp,Player)
-    else:    
+            youDead(player_hp,Player,dec)
+    else:
         if enemy_hp == 0 or enemy_hp < 0:
             print("You have defeated the",enemy_name,"! Continue onward through the next hallway!")
             #Player = False
-            return player_mp,player_hp
+            return player_mp,player_hp,Player,dec
         
         else:
-            youDead(player_hp,Player)
+            youDead(player_hp,Player,dec)
+    #if enemy_hp == 0 or enemy_hp < 0:
+    #    print("You have defeated the",enemy_name,"! Continue onward through the next hallway!")
+        #Player = False
+    #    return player_mp,player_hp,Player
+    #make another method to call when you die
+    
+    #else:
+    #    print("You have perished!")
+    #    print()
+    #    print("Would you like to try this adventure from the beginning? (Yes/No): ")
+    #    Player_choice = input()
+    #    if Player_choice == "Yes" or Player_choice == "yes":
+    #        Player = True
+    #        return player_hp,player_mp,Player == True
+    #    else:
+    #        Player = False
+    #        return player_hp,player_mp,Player==False
+        
+    
 
     
-def youDead(player_hp,Player):
+def youDead(player_hp,Player,dec):
     print("You have perished!")
     print()
     print("Would you like to try this adventure from the beginning? (Yes/No): ")
     Player_choice = input()
     if Player_choice == "Yes" or Player_choice == "yes":
+        dec = 1
         Player = True
-        return player_hp,Player
+        return player_hp,Player,dec
     else:
+        dec = 0
         Player = False
-        return player_hp,Player
+        return player_hp,Player,dec
 
 Player = bool
 Player = True
@@ -870,8 +874,8 @@ while Player == True:
     
     decision = input("Do you want to enter the Dungeon? Yes or No? ")
     if decision == "Yes" or decision == "yes":
-        decision = 1
-        while decision == 1:
+        dec = 1
+        while dec == 1:
             #Ask the user their na
             #me for the variable player_Name
             
