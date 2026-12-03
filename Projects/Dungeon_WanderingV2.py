@@ -920,9 +920,10 @@ while Player == True:
             potion_slot1,potion_slot2,potion_name1,potion_name2,weapon_name,armor_name,weapon_dmg,armor_def = openShop(coin)
             decision = input("Would you like to go back and restart? Yes or No? ")
             if decision == "Yes":
-                decision = 1
+                dec = 1
             else:
                 print("Lets head into the dungeon")
+                dec = 2
                 
         max_dmg = weapon_dmg + stats['ATK']
         player_dmg = weapon_dmg + stats['ATK']

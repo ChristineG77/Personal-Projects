@@ -95,7 +95,7 @@ while Player == True:
             #Provide a list of classes, each class has a different set of stats and abilities
             #Ask the user which class they want for the variable player_Class and player_c
             
-            player_Class = input("Please pick a class: Barbarian, Cleric, Fighter (Please capatilize the classes name): ")
+            player_Class = input("Please pick a class: Barbarian, Cleric, Fighter (Please capatilize the class name): ")
             
             player_c = player_Class
             if player_c == "Barbarian" or player_c == "barbarian":
@@ -109,6 +109,7 @@ while Player == True:
                 stats = fighter
             else:
                 print("I think you spelled the class wrong, please start from the top!")
+                
             
 
             print(player_Name,"chose the", player_Class, " with these stats: ",(Classes[player_c]))
