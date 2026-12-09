@@ -400,7 +400,7 @@ def bossBattle():
     enemy_maxhp = enemy_hp
     return enemy_name,enemy_atk,enemy_def,enemy_mp,enemy_maxhp,enemy_hp
 
-def fightBattle(dec,max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,player_mp,enemy_name,enemy_hp,enemy_maxhp,enemy_atk,enemy_def,Player,potion_name1,potion_name2):
+def fightBattle(Player,dec,max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,player_mp,potion_name1,potion_name2,enemy_name,enemy_hp,enemy_maxhp,enemy_atk,enemy_def):
     Heal = 5
     healcost = 3
     Barrier = 3
@@ -412,124 +412,42 @@ def fightBattle(dec,max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,playe
         print("What will you do? Attack, Defend, use Magick, or use a Potion?")
         print()
         action = input()
-        enemy_hit = random.randint(0,10)
-        if action == "Attack" and enemy_hit >= (0) and enemy_hit <= (5):
-            print("-"*40)
-            print("You and the",enemy_name,"attack each other!")
-            player_hp = player_hp - enemy_atk
-            print("You have",player_hp,"HP left!")
-            enemy_hp = enemy_hp - player_dmg
-            print(f"The enemy has {enemy_hp:.0f} HP left")
-            print("-"*40)
-            player_dmg = max_dmg
-        elif action == "Defend" and enemy_hit < (5):
-            print("-"*40)
-            print("You defend yourself\nThe",enemy_name,"attacks you!")
-    #need another if statement for if an enemy attack bounces off the player
-            if player_def < enemy_atk:
-                player_hp = player_hp - (enemy_atk - player_def)
+        enemy_hit = random.randint(1,10)
+        if action == "Attack":
+            if enemy_hit > (5):
+                print("-"*40)
+                print("You and the",enemy_name,"attack each other!")
+                player_hp = player_hp - enemy_atk
                 print("You have",player_hp,"HP left!")
-                print(f"The enemy still has {enemy_hp:.0f} HP left")
-            elif player_def > enemy_atk:
-                print("The",enemy_name,"attack bounces off your armor.")
-                print(f"The enemy still has {enemy_hp:.0f} HP left")
-            print("-"*40)
-# move all the changes from magick to the other magick!
-        elif action == "Magick" and enemy_hp >= (enemy_maxhp *.5):
-            if stats != barbarian:
-                magick = True
-                while magick == True and player_mp != 0:  #trying new while statement to check for mp
-                    spell = input("Which spell will you use? ")
-                    print()
-                    if spell == "Heal":
-                        if stats == cleric:
-
-                            if max_hp == player_hp:
-                                choice = input("Are you sure you want to use this spell?\n You're still at full HP. (Yes/No)")
-                                if choice == "Yes" or choice == "yes":
-                                    if player_mp > 0 and player_mp >= healcost:
-                                        print("-"*40)
-                                        print("You used Heal! But you are at full health already...Oh well!")
-                                        player_mp = player_mp - healcost
-                                        
-                                        print("You have",player_mp,"MP left.")
-                                        print("The",enemy_name,"attacks you!")
-                                        
-                                        player_hp = player_hp - enemy_atk
-                                        print("You have",player_hp,"HP left!")
-                                        print("-"*40)
-                                        magick == False
-                                    else:
-                                        print("You don't have enough mana to cast this spell!")
-                                else:
-                                    print("Alright then, choose again.")
-                                    magick == True
-                            else:
-                                if player_mp > 0 and player_mp >= healcost:
-                                    player_hp = Heal + player_hp
-                                    print("-"*40)
-                                    print("You healed 5 HP! You're current health is",player_hp)
-                                    player_mp = player_mp - healcost
-                                    print("You have",player_mp,"MP left.")
-                                    print("The",enemy_name,"attacks you!")
-                                    player_hp = player_hp - enemy_atk
-                                    print("You have ",player_hp,"HP left!")
-                                    print("-"*40)
-                                    magick = False
-                                else:
-                                    print("You don't have enough mana to cast this spell!")
-                        else:
-                            print("You're not a Cleric, you don't have access to this spell!")
-                            magick = False
-                    elif spell == "Holy":
-                        if stats == cleric:
-                            if player_mp > 0 and player_mp >= holycost:
-                                enemy_hp = enemy_hp + Holy
-                                print("-"*40)
-                                player_mp = player_mp - holycost
-                                print(f"The enemy has {enemy_hp:.0f} HP left")
-                                print("The",enemy_name,"attacks you!")
-                                player_hp = player_hp - enemy_atk
-                                print("You have ",player_hp,"HP left!")
-                                print("-"*40)
-                                magick = False
-                            else:
-                                print("You don't have enough mana to cast this spell!")
-                        else:
-                            print("You're not a Cleric, you don't have access to this spell!")
-                            magick = False
-                    elif spell == "Barrier":
-                        if stats == fighter:
-                            if player_mp > 0 and player_mp >= holycost:
-                                player_def = player_def + Barrier
-                                print("-"*40)
-                                player_mp = player_mp - barriercost
-                                print("The",enemy_name,"attacks you!")
-                                print("You have",player_mp,"MP left!")
-                                if player_def < enemy_atk:
-                                    player_hp = player_hp - (player_def - enemy_atk)
-                                    print("You have ",player_hp,"HP left!")
-                                    print(f"The enemy has {enemy_hp:.0f} HP left")
-                                    player_def = max_def
-                                    magick = False
-                                elif player_def > enemy_atk:
-                                    print("The",enemy_name,"attack bounces off your armor. You have ",player_hp,"HP left!")
-                                    print(f"The enemy has {enemy_hp:.0f} HP left")
-                                    player_def = max_def
-                                    magick = False
-                            else:
-                                print("You don't have enough mana to cast this spell!")
-                                print(f"The enemy has{enemy_hp:.0f} HP left")
-                                print("-"*40)
-                                magick = False
-                        else:
-                            print("You're not a Fighter, you don't have access to this spell!")
-                            magick = False
-                    else:
-                        print("You don't have any MP to cast spells!")
-                        magick = False
+                enemy_hp = enemy_hp - player_dmg
+                print(f"The enemy has {enemy_hp:.0f} HP left")
+                print("-"*40)
+                player_dmg = max_dmg
             else:
-                print("You're a Barbarian! You don't need spells!")
+                print("-"*40)
+                print("You attack the ",enemy_name,"!")
+                print("The enemy defends itself!")
+                enemy_hp = enemy_hp - (player_dmg-enemy_def)
+                print(f"The enemy has {enemy_hp:.0f} HP left")
+                print("-"*40)
+        elif action == "Defend":
+            if enemy_hit <= (5):
+                print("-"*40)
+                print("You defend yourself\nThe",enemy_name,"attacks you!")
+        #need another if statement for if an enemy attack bounces off the player
+                if player_def < enemy_atk:
+                    player_hp = player_hp - (enemy_atk - player_def)
+                    print("You have",player_hp,"HP left!")
+                    print(f"The enemy still has {enemy_hp:.0f} HP left")
+                elif player_def > enemy_atk:
+                    print("The",enemy_name,"attack bounces off your armor.")
+                    print(f"The enemy still has {enemy_hp:.0f} HP left")
+                print("-"*40)
+            else:
+                print("-"*40)
+                print("You and the enemy both defend yourselves!\nYour health remains unchanged.")
+# move all the changes from magick to the other magick!
+
                 
             #print("You don't have enough mana to cast spells.")
         #switch up the attacks to defense while the enemy has health under half
@@ -544,7 +462,6 @@ def fightBattle(dec,max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,playe
                     print()
                     if spell == "Heal":
                         if stats == cleric:
-
                             if max_hp == player_hp:
                                 choice = input("Are you sure you want to use this spell?\n You're still at full HP. (Yes/No)")
                                 if choice == "Yes" or choice == "yes":
@@ -553,18 +470,16 @@ def fightBattle(dec,max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,playe
                                         print("You used Heal! But you are at full health already...Oh well!")
                                         player_mp = player_mp - healcost
                                         if enemy_hit >= 5:
-                                            print("You have",player_mp,"MP left.")
                                             print("The",enemy_name,"attacks you!")
-                                            
                                             player_hp = player_hp - enemy_atk
                                             print("You have",player_hp,"HP left!")
+                                            print("You have",player_mp,"MP left.")
                                             print("-"*40)
                                             magick == False
                                         else:
-                                            print("You have",player_mp,"MP left.")
                                             print("The",enemy_name," defends itself!")
-                                            
                                             print("You have",player_hp,"HP left!")
+                                            print("You have",player_mp,"MP left.")
                                             print("-"*40)
                                             magick == False
                                     else:
@@ -572,7 +487,7 @@ def fightBattle(dec,max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,playe
                                         magick == False
                                 else:
                                     print("Alright then, choose again.")
-                                    magick == True
+                                    magick == False
                             else:
                                 if player_mp > 0 and player_mp >= healcost:
                                     player_hp = Heal + player_hp
@@ -607,18 +522,19 @@ def fightBattle(dec,max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,playe
                                 print("-"*40)
                                 player_mp = player_mp - holycost
                                 if enemy_hit >= 5:
-                                    print("You have",player_mp,"MP left.")
+                                    print("You cast Holy at the monster!")
                                     print("The",enemy_name,"attacks you!")
                                     print(f"The{enemy_name}has,{enemy_hp:.0f} left")
                                     player_hp = player_hp - enemy_atk
                                     print("You have",player_hp,"HP left!")
+                                    print("You have",player_mp,"MP left.")
                                     print("-"*40)
                                     magick == False
                                 else:
-                                    print("You have",player_mp,"MP left.")
-                                    print("The",enemy_name," defends itself!")
+                                    print("You cast Holy at the monster!")
+                                    print("The",enemy_name," attempts to defend itself!")
                                     print(f"The{enemy_name}has,{enemy_hp:.0f} left")
-                                    print("You have",player_hp,"HP left!")
+                                    print("You have",player_mp,"MP left.")
                                     print("-"*40)
                                     magick == False
                             else:
@@ -629,29 +545,32 @@ def fightBattle(dec,max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,playe
                             magick = False
                     elif spell == "Barrier":
                         if stats == fighter:
-                            if player_mp > 0 and player_mp >= holycost:
+                            if player_mp > 0 and player_mp >= barriercost:
                                 player_def = player_def + Barrier
                                 print("-"*40)
                                 player_mp = player_mp - barriercost
                                 if enemy_hit >= 5:
-                                    print("You have",player_mp,"MP left.")
+                                    print("You cast a green hexagonal barrier around yourself!")
                                     print("The",enemy_name,"attacks you!")
                                     if player_def < enemy_atk:
                                         player_hp = player_hp - (player_def - enemy_atk)
                                         print("You have ",player_hp,"HP left!")
                                         print(f"The enemy has {enemy_hp:.0f} HP left")
+                                        print("You have",player_mp,"MP left.")
                                         player_def = max_def
                                         magick = False
                                     elif player_def > enemy_atk:
                                         print("The",enemy_name,"attack bounces off your armor. You have ",player_hp,"HP left!")
                                         print(f"The enemy has {enemy_hp:.0f} HP left")
+                                        print("You have",player_mp,"MP left.")
                                         player_def = max_def
                                         magick = False
                                 else:
-                                    print("You have",player_mp,"MP left.")
+                                    print("You cast a green hexagonal barrier around yourself!")
                                     print("The",enemy_name," defends itself!")
                                     print(f"The{enemy_name}has,{enemy_hp:.0f} left")
                                     print("You have",player_hp,"HP left!")
+                                    print("You have",player_mp,"MP left.")
                                     print("-"*40)
                                     magick == False
                                 
@@ -824,7 +743,8 @@ def fightBattle(dec,max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,playe
             return player_mp,player_hp,Player,dec
         #make another method to call when you die
         else:
-            youDead(player_hp,Player,dec)
+            youDead(Player,dec)
+            return player_mp,player_hp,Player,dec
     else:
         if enemy_hp == 0 or enemy_hp < 0:
             print("You have defeated the",enemy_name,"! Continue onward through the next hallway!")
@@ -832,7 +752,8 @@ def fightBattle(dec,max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,playe
             return player_mp,player_hp,Player,dec
         
         else:
-            youDead(player_hp,Player,dec)
+            youDead(Player,dec)
+            return player_mp,player_hp,Player,dec
     #if enemy_hp == 0 or enemy_hp < 0:
     #    print("You have defeated the",enemy_name,"! Continue onward through the next hallway!")
         #Player = False
@@ -854,7 +775,7 @@ def fightBattle(dec,max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,playe
     
 
     
-def youDead(player_hp,Player,dec):
+def youDead(Player,dec):
     print("You have perished!")
     print()
     print("Would you like to try this adventure from the beginning? (Yes/No): ")
@@ -862,11 +783,11 @@ def youDead(player_hp,Player,dec):
     if Player_choice == "Yes" or Player_choice == "yes":
         dec = 1
         Player = True
-        return player_hp,Player,dec
+        return Player,dec
     else:
         dec = 0
         Player = False
-        return player_hp,Player,dec
+        return Player,dec
 
 Player = bool
 Player = True
@@ -945,18 +866,20 @@ while Player == True:
             print("You are a Barbarian and have no need for spells and magick!")
             
         enemy_name,enemy_atk,enemy_def,enemy_mp,enemy_maxhp,enemy_hp = chooseBattle()
-        player_mp,player_hp,Player= fightBattle(max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,player_mp,enemy_name,enemy_hp,enemy_maxhp,enemy_atk,enemy_def,potion_name1,potion_name2,Player)
+        Player,dec,player_mp,player_hp= fightBattle(Player,dec,max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,player_mp,potion_name1,potion_name2,enemy_name,enemy_hp,enemy_maxhp,enemy_atk,enemy_def)
+        
         enemy_name,enemy_atk,enemy_def,enemy_mp,enemy_maxhp,enemy_hp = chooseBattle()
+        Player,dec,player_mp,player_hp = fightBattle(Player,dec,max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,player_mp,potion_name1,potion_name2,enemy_name,enemy_hp,enemy_maxhp,enemy_atk,enemy_def)
+        
+        enemy_name,enemy_atk,enemy_def,enemy_mp,enemy_maxhp,enemy_hp = chooseBattle()
+        Player,dec,player_mp,player_hp = fightBattle(Player,dec,max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,player_mp,potion_name1,potion_name2,enemy_name,enemy_hp,enemy_maxhp,enemy_atk,enemy_def)        
 
-        player_mp,player_hp,Player = fightBattle(max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,player_mp,enemy_name,enemy_hp,enemy_maxhp,enemy_atk,enemy_def,potion_name1,potion_name2,Player)
+        
         enemy_name,enemy_atk,enemy_def,enemy_mp,enemy_maxhp,enemy_hp = chooseBattle()
-        player_mp,player_hp,Player = fightBattle(max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,player_mp,enemy_name,enemy_hp,enemy_maxhp,enemy_atk,enemy_def,potion_name1,potion_name2,Player)        
-
-        player_mp,player_hp= fightBattle(max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,player_mp,enemy_name,enemy_hp,enemy_maxhp,enemy_atk,enemy_def,potion_name1,potion_name2,Player)
-        enemy_name,enemy_atk,enemy_def,enemy_mp,enemy_maxhp,enemy_hp = chooseBattle()
-        player_mp,player_hp= fightBattle(max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,player_mp,enemy_name,enemy_hp,enemy_maxhp,enemy_atk,enemy_def,potion_name1,potion_name2,Player)
+        Player,dec,player_mp,player_hp= fightBattle(Player,dec,max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,player_mp,potion_name1,potion_name2,enemy_name,enemy_hp,enemy_maxhp,enemy_atk,enemy_def)
+        
         enemy_name,enemy_atk,enemy_def,enemy_mp,enemy_maxhp,enemy_hp = bossBattle()
-        Player = fightBattle(max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,player_mp,enemy_name,enemy_hp,enemy_maxhp,enemy_atk,enemy_def,potion_name1,potion_name2,Player)        
+        Player,dec,player_mp,player_hp = fightBattle(Player,dec,max_dmg,player_dmg,max_def,player_def,max_hp,player_hp,player_mp,potion_name1,potion_name2,enemy_name,enemy_hp,enemy_maxhp,enemy_atk,enemy_def)
 
     else:
         print("Have fun elsewhere!")
